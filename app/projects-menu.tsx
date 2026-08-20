@@ -2,6 +2,7 @@
 
 import { useRef, useState } from "react";
 import { projects } from "./projects";
+import { sitePath } from "./site-path";
 
 export function ProjectsMenu() {
   const [open, setOpen] = useState(false);
@@ -35,7 +36,7 @@ export function ProjectsMenu() {
       {open && (
         <div style={{ position: "absolute", top: "calc(100% + 14px)", right: 0, width: 340, padding: 8, border: "1px solid var(--line)", borderRadius: 14, background: "var(--paper)", boxShadow: "0 12px 28px rgba(0,0,0,.08)", display: "grid", gap: 2 }}>
           {projects.map((project) => (
-            <a key={project.slug} href={`/projects/${project.slug}`} style={{ padding: "9px 10px", borderRadius: 9, fontSize: 13 }}>
+            <a key={project.slug} href={sitePath(`/projects/${project.slug}`)} style={{ padding: "9px 10px", borderRadius: 9, fontSize: 13 }}>
               {project.title}
             </a>
           ))}

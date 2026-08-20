@@ -3,6 +3,7 @@ import Image from "next/image";
 import { CopyEmail } from "./copy-email";
 import { projects } from "./projects";
 import { ProjectsMenu } from "./projects-menu";
+import { sitePath } from "./site-path";
 
 const Arrow = () => <span aria-hidden="true" className="arrow">↗</span>;
 const DownArrow = () => <span aria-hidden="true" className="arrow">↓</span>;
@@ -23,7 +24,7 @@ export default function Home() {
           </div>
           <div style={{ display: "flex", flexWrap: "wrap", gap: "24px" }}><a className="text-link" href="#projects">Projects <DownArrow /></a><a className="text-link" href="#contact">Contact <DownArrow /></a></div>
         </div>
-        <div className="portrait" style={{ alignSelf: "start", width: "100%", height: "auto", minHeight: 0, aspectRatio: "1734 / 2134" }}><Image src="/constantin-de-lint-final.png" alt="Constantin de Lint" width={1734} height={2134} priority /></div>
+        <div className="portrait" style={{ alignSelf: "start", width: "100%", height: "auto", minHeight: 0, aspectRatio: "1734 / 2134" }}><Image src={sitePath("/constantin-de-lint-final.png")} alt="Constantin de Lint" width={1734} height={2134} priority /></div>
       </section>
       <section id="projects" className="projects section" aria-label="Projects">
         <p className="eyebrow">Projects</p>
@@ -31,7 +32,7 @@ export default function Home() {
           {projects.map((project, index) => (
             <Link className={`project-card ${project.tone}`} href={`/projects/${project.slug}`} key={project.slug} style={{ background: "#fff", border: "1px solid var(--line)" }}>
               <div className="card-visual" aria-hidden="true">
-                {project.image ? <Image src={project.slug === "stirling-engine" ? "/projects/stirling/engine-main.png" : project.image} alt="" fill sizes="(max-width: 760px) 100vw, 50vw" style={{ objectFit: "contain", objectPosition: "center bottom", padding: "20px 20px 0", mixBlendMode: "multiply" }} /> : <><span className="visual-number">0{index + 1}</span><span className={`visual-mark ${project.mark}`} /></>}
+                {project.image ? <Image src={sitePath(project.slug === "stirling-engine" ? "/projects/stirling/engine-main.png" : project.image)} alt="" fill sizes="(max-width: 760px) 100vw, 50vw" style={{ objectFit: "contain", objectPosition: "center bottom", padding: "20px 20px 0", mixBlendMode: "multiply" }} /> : <><span className="visual-number">0{index + 1}</span><span className={`visual-mark ${project.mark}`} /></>}
               </div>
               <div className="card-content" style={{ minHeight: 0, padding: "0 28px 28px", display: "flex", alignItems: "center", justifyContent: "space-between", gap: 20 }}><h3>{project.title}</h3><span className="card-arrow" style={{ position: "static", flex: "0 0 auto" }}><Arrow /></span></div>
             </Link>
