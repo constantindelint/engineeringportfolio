@@ -19,3 +19,5 @@ public/projects/stirling/engine-front-source.png
 public/projects/stirling/engine-rear-source.png
 public/projects/stirling/engine-side-source.png
 public/projects/water-tower/
+/dist/
+.vinext/
