@@ -1,0 +1,21 @@
+.next/
+node_modules/
+.pnpm-store/
+tsconfig.tsbuildinfo
+sources/
+
+# Original/reference exports not used by the live site
+public/constantin-de-lint-gray.png
+public/constantin-de-lint-portrait.jpg
+public/constantin-de-lint-square-gray.png
+public/constantin-de-lint-square.jpg
+public/constantin-de-lint.jpg
+public/projects/bb8/bb8-internal-source.jpg
+public/projects/bb8/bb8-main-source.png
+public/projects/bb8/bb8-team.jpg
+public/projects/comsol/re100-streamlines-tight.png
+public/projects/comsol/re100-streamlines.png
+public/projects/stirling/engine-front-source.png
+public/projects/stirling/engine-rear-source.png
+public/projects/stirling/engine-side-source.png
+public/projects/water-tower/
